@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>OET Listening Part C - Mock Audio</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 800px;
+            margin: auto;
+        }
+        #timer {
+            font-size: 24px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .questions {
+            margin-top: 30px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        .question {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>OET Listening Part C - Mock Audio</h1>
+    <p>“You will now hear a presentation by Dr. James Patel, a physiotherapist, on strategies to prevent workplace musculoskeletal injuries among hospital staff. For questions 31–36, choose the answer (A, B or C) which fits best according to what you hear.”</p>
+    <p>Now you will have 90 seconds to read the questions.</p>
+
+    <div id="timer"></div>
+    <button id="startBtn">Start Listening</button>
+
+    <div class="questions">
+        <div class="question">
+            <strong>What is the main topic of Dr. Patel’s presentation?</strong><br>
+            A. Hospital administrative policies<br>
+            B. Preventing musculoskeletal injuries in staff<br>
+            C. Treatment options for patients with back pain
+        </div>
+
+        <div class="question">
+            <strong>According to Dr. Patel, why is this issue important?</strong><br>
+            A. It affects staff health and patient care efficiency<br>
+            B. It increases hospital costs for medications<br>
+            C. It only affects new staff members
+        </div>
+
+        <div class="question">
+            <strong>What is emphasized regarding staff training?</strong><br>
+            A. It should be optional<br>
+            B. One-off sessions are sufficient<br>
+            C. Training must be ongoing and include safe techniques
+        </div>
+
+        <div class="question">
+            <strong>Which of the following is an example of workplace ergonomics mentioned?</strong><br>
+            A. Adjusting bed heights and providing slide sheets<br>
+            B. Assigning more staff to manual tasks<br>
+            C. Offering online courses for patients
+        </div>
+
+        <div class="question">
+            <strong>Why does Dr. Patel recommend reporting and feedback systems?</strong><br>
+            A. To discipline staff who perform tasks incorrectly<br>
+            B. To identify high-risk tasks and intervene early<br>
+            C. To replace staff wellness programs
+        </div>
+
+        <div class="question">
+            <strong>What is the overall benefit of implementing the strategies Dr. Patel mentions?</strong><br>
+            A. Increased paperwork for staff<br>
+            B. Fewer injuries, better morale, and improved patient care<br>
+            C. Reducing the need for mechanical aids
+        </div>
+    </div>
+
+    <script>
+        const startBtn = document.getElementById('startBtn');
+        const timerEl = document.getElementById('timer');
+
+        // Texto oculto que será leído después del temporizador
+        const mainText = `
+Good afternoon, everyone. Thank you for attending this session. Today, I want to talk about practical strategies for preventing musculoskeletal injuries among healthcare staff, a problem that affects many hospitals worldwide.
+First, let’s consider the scope of the issue. Research shows that nearly 60 percent of nurses experience back pain at some point in their career, often due to repetitive lifting or awkward postures. This not only affects staff well-being but also increases sick leave and reduces patient care efficiency.
+To address this, hospitals need a comprehensive approach. The first element is education and training. Staff should learn correct lifting techniques, how to use mechanical aids like hoists, and how to position patients safely. Importantly, training must be ongoing — one-off sessions are rarely sufficient.
+The second element is workplace ergonomics. Adjusting bed heights, ensuring adequate space to maneuver, and providing equipment such as slide sheets or standing aids can reduce strain significantly. Small changes, like ensuring trolleys are at the correct height or storage is accessible, can make a large difference.
+Thirdly, staff wellness and physical conditioning play a role. Encouraging exercises that strengthen core muscles, promoting regular breaks, and fostering a culture where staff feel able to speak up if tasks are physically demanding can prevent injuries.
+I’d also like to mention reporting and feedback systems. Monitoring injuries and near misses allows hospitals to identify high-risk tasks and intervene early. Data collection doesn’t just inform management; it also helps staff see the benefits of safe practices.
+In conclusion, preventing musculoskeletal injuries requires a multifaceted strategy: education, ergonomics, wellness programs, and reporting. When these elements are combined, we see not only fewer injuries but also improved staff morale and better patient care. Thank you for listening, and I hope you find these strategies useful in your workplaces.
+        `;
+
+        function speakText(text, callback) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 1;
+            utterance.pitch = 1;
+            if (callback) utterance.onend = callback;
+            speechSynthesis.speak(utterance);
+        }
+
+        startBtn.addEventListener('click', () => {
+            startBtn.disabled = true;
+
+            // Leer la instrucción primero
+            const instructionText = `You will now hear a presentation by Dr. James Patel, a physiotherapist, on strategies to prevent workplace musculoskeletal injuries among hospital staff. For questions 31 to 36, choose the answer A, B, or C which fits best according to what you hear. Now you will have ninety seconds to read the questions.`;
+            
+            speakText(instructionText, () => {
+                // Iniciar temporizador
+                let timeLeft = 2;
+                timerEl.textContent = timeLeft;
+
+                const timerInterval = setInterval(() => {
+                    timeLeft--;
+                    timerEl.textContent = timeLeft;
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        timerEl.textContent = "Time's up! Listening starts now...";
+                        speakText(mainText);
+                    }
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>
